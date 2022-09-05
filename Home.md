@@ -1,5 +1,6 @@
 Welcome to the SEC350-Sebastian wiki!
-VYOS 
+
+**VYOS 
 
 For adding mutiple adapaters use the ADD NEW DEVICE button and scroll down to the network section
 
@@ -28,7 +29,7 @@ set protocols static route 0.0.0.0/0 next hop 10.0.17.2
 set system name-server 10.0.17.2
 
 
-SYSLOG
+**SYSLOG
 
 Set up connection
 
