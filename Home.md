@@ -76,13 +76,21 @@ Show Zone
 
 
 set firewall name LAN-to-MGMT rule 10 action accept
+
 set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
+
 set firewall name LAN-to-MGMT rule 10 destination port 514
+
 set firewall name LAN-to-MGMT rule 10 protocol udp
+
 set firewall name LAN-to-MGMT rule 10 description "Allow data to be sent from LAN to log01"
 
 set nat destination description "Port Forwarding HTTP from WAN to Web01"
+
 set nat destination rule 10 destination port 80
+
 set nat destination rule 10 inbound-interface eth0
-set nat destination rule 10 protocol tcp
+
+set nat destination rule 10 protocol TCP
+
 set nat destination rule 10 translation address 172.16.50.3
