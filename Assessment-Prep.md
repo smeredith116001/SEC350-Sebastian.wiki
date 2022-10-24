@@ -40,11 +40,15 @@ Ensure that networking is operational
 
 sudo nano /etc/netplan/00-installer-config.yaml
 
+![image](https://user-images.githubusercontent.com/63372239/197427516-62be6916-c8b0-4d4d-a5c4-90d8ecb88a69.png)
+
 After networking is available run these two commands to install 
 
 sudo apt update 
 
-sudo apt install nginx 
+sudo apt install Nginx 
+
+![image](https://user-images.githubusercontent.com/63372239/197426997-5b801eb3-d586-46e1-9a3a-f113950ba2d1.png)
 
 Creating Passwordless User 
 
