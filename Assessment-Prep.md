@@ -34,7 +34,22 @@ Extra Notes
 
 ![image](https://user-images.githubusercontent.com/63372239/196218496-55a2d815-c3f7-4825-ae4f-681ca89d17d6.png)
 
+Installing Ubuntu NGINX
 
+Ensure that networking is operational 
 
+sudo nano /etc/netplan/00-installer-config.yaml
 
+After networking is available run these two commands to install 
 
+sudo apt update 
+
+sudo apt install nginx 
+
+Creating Passwordless User 
+
+![image](https://user-images.githubusercontent.com/63372239/197426664-2b5daca1-6752-4474-9148-6b59b233e769.png)
+
+Afterward, transfer files like Keys to other systems 
+
+scp rsa_pub sebastian@10.0.5.52:/home/sebastian/
