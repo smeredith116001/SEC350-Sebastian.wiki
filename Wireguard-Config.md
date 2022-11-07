@@ -1,3 +1,5 @@
+MAKE SURE TO COPY PASTE KEYS OR BE SUPER THROUGH!
+
 Commands for Wireguard:
 
 Before setting up run this command "run generate pki wireguard key-pair install interface wg0"
@@ -26,3 +28,5 @@ To enable go onto server management and click on the Remote desktop section, Ens
 user and you only allow that user to interact, then add them to the list and enable the function, Ensure that you 
 
 check the box for access control under the setting 
+
+Note from Lab: Make sure the destination port is 3389 and everything else is in the source rule for both VPN-to-LAN and LAN-to-MGMT
