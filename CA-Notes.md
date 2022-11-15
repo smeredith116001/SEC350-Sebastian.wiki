@@ -1,4 +1,12 @@
-Test
+FIREWALL RULES FOR LAN-TO-MGMT
+![image](https://user-images.githubusercontent.com/63372239/201830503-bcefab84-3571-4f6d-99e3-61e60099cf40.png)
+
+Second Part 
+
+![image](https://user-images.githubusercontent.com/63372239/201830561-6606234b-5d73-447d-99fe-3d9dd874019d.png)
+
+Third Part
+
 
 
 INSTALLING EASY-RSA
