@@ -13,13 +13,15 @@ Fourth Part
 
 ![image](https://user-images.githubusercontent.com/63372239/201830830-db277cfa-cf73-42b4-8b3d-ebcd549969ad.png)
  
-Creating the key 
+Creating the key! 
+
 openssl genrsa -des3 -out myhostname.key 4096
 
-Create Certificate Signing Request
+Create Certificate Signing Request!
+
 openssl req -new -key myhostname.key -out myhostname.csr
 
-Fields Required
+Fields Required!
 
       Country Name: US
       State or Province Name: Vermont
@@ -29,18 +31,18 @@ Fields Required
       Common Name: nginx01-sebastian
       Email Address: admin@sec350.net
 
-Creating a password-less key
+Creating a password-less key!
 
 cp myhostname.key myhostname.key.pw
 
 openssl rsa -in myhostname.key.pw -out myhostname.key
 
 
-Signing Key
+Signing Key!
 
 openssl x509 -req -in myhostname.csr -signkey myhostname.key -out myhostname.crt
 
-Creating a directory to store the keys
+Creating a directory to store the keys!
 
 sudo mkdir /etc/nginx/ssl
 
@@ -50,7 +52,7 @@ sudo cp myhostname.crt /etc/nginx/ssl
 
 sudo cp myhostname.key /etc/nginx/ssl
 
-Configuring Nginx for TLS
+Configuring Nginx for TLS!
 
 sudo vim /etc/nginx/sites-available/default
 
