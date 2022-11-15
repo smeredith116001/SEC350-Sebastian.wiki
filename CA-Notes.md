@@ -13,98 +13,64 @@ Fourth Part
 
 ![image](https://user-images.githubusercontent.com/63372239/201830830-db277cfa-cf73-42b4-8b3d-ebcd549969ad.png)
  
+Creating the key 
+openssl genrsa -des3 -out myhostname.key 4096
 
-INSTALLING EASY-RSA
+Create Certificate Signing Request
+openssl req -new -key myhostname.key -out myhostname.csr
 
-sudo yum update
+Fields Required
 
-sudo yum install easy-rsa
+      Country Name: US
+      State or Province Name: Vermont
+      Locality Name: Burlington
+      Organization Name: Champlain College
+      Organizational Unit Name: SEC350
+      Common Name: nginx01-sebastian
+      Email Address: admin@sec350.net
 
-CREATING THE DIRECTORY
-
-mkdir ~/easy-rsa
-
-GIVING OWNERSHIP TO NAMED USER
-
-chmod 700 /home/sebastian/easy-rsa
-
-INITIALIZING THE KEYS
-
-cd ~/easy-rsa
-
-./easyrsa init-pki
-
-CREATING THE VARS FILE
-
-cd ~/easy-rsa
-
-nano vars
-
-VARS FILE
-
-set_var EASYRSA_REQ_COUNTRY    "US"
-
-set_var EASYRSA_REQ_PROVINCE   "VERMONT"
-
-set_var EASYRSA_REQ_CITY       "BURLINGTON"
-
-set_var EASYRSA_REQ_ORG        "CHAMPLAIN COLLEGE"
-
-set_var EASYRSA_REQ_EMAIL      "sebastian.meredith@mymail.champlain.edu"
-
-set_var EASYRSA_REQ_OU         "College"
-
-set_var EASYRSA_ALGO           "ec"
-
-set_var EASYRSA_DIGEST         "sha512" 
-
-Building the CA
-
-./easyrsa build-ca
-
-CATTING THE CERT
-
-cat ~/easy-rsa/pki/ca.crt
-
-CREATING NEW FILE ON REMOTE BOX
-
-nano /tmp/ca.crt
- 
-copy the keys in 
-
-SIGNING THE CERT
-
-INSTALLING OPENSSL 
-
-sudo yum update
-
-sudo yum install openssl
-
-CREATING THE DIRECTORY
-
-mkdir ~/practice-csr
-
-cd ~/practice-csr
-
-CREATING THE PRIVATE KEY
-
-openssl genrsa -out sebastian-server.key
-
-CSR
-
-openssl req -new -key sebastian-server.key -out sebastian-server.req
+Creating a password-less key
+cp myhostname.key myhostname.key.pw
+openssl rsa -in myhostname.key.pw -out myhostname.key
 
 
-SIGNING 
+Signing Key
+openssl x509 -req -in myhostname.csr -signkey myhostname.key -out myhostname.crt
 
-cd ~/easy-rsa
-./easyrsa import-req /tmp/sebastian-server.req sebastian-server
+Creating a directory to store the keys
+sudo mkdir /etc/nginx/ssl
 
-./easyrsa sign-req server sebastian-server
+moving keys to the directory
+sudo cp myhostname.crt /etc/nginx/ssl
+sudo cp myhostname.key /etc/nginx/ssl
 
-scp pki/issued/sebastian-server.crt sebastian@your_server_ip:/tmp
+Configuring Nginx for TLS
+sudo vim /etc/nginx/sites-available/default
 
-scp pki/ca.crt sebastian@your_server_ip:/tmp
+    server {
+            listen 443;
+            server_name nginx01-sebastian;
+
+            root /var/www/html;
+            index index.html index.htm;
+
+            ssl on;
+            ssl_certificate /etc/nginx/ssl/myhostname.crt;
+            ssl_certificate_key /etc/nginx/ssl/myhostname.key;
+
+            ssl_session_timeout 5m;
+
+            ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+            ssl_ciphers "HIGH:!aNULL:!MD5 or HIGH:!aNULL:!MD5:!3DES";
+            ssl_prefer_server_ciphers on;
+
+            location / {
+                    try_files $uri $uri/ =404;
+            }
+    }
+Restarting Nginx
+sudo service nginx restart
+
 
 Link I used 
 
