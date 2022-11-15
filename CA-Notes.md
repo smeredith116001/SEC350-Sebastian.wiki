@@ -30,21 +30,28 @@ Fields Required
       Email Address: admin@sec350.net
 
 Creating a password-less key
+
 cp myhostname.key myhostname.key.pw
+
 openssl rsa -in myhostname.key.pw -out myhostname.key
 
 
 Signing Key
+
 openssl x509 -req -in myhostname.csr -signkey myhostname.key -out myhostname.crt
 
 Creating a directory to store the keys
+
 sudo mkdir /etc/nginx/ssl
 
 moving keys to the directory
+
 sudo cp myhostname.crt /etc/nginx/ssl
+
 sudo cp myhostname.key /etc/nginx/ssl
 
 Configuring Nginx for TLS
+
 sudo vim /etc/nginx/sites-available/default
 
     server {
@@ -69,6 +76,7 @@ sudo vim /etc/nginx/sites-available/default
             }
     }
 Restarting Nginx
+
 sudo service nginx restart
 
 
