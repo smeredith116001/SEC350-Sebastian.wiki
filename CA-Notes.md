@@ -55,7 +55,17 @@ CREATING THE PRIVATE KEY
 openssl genrsa -out sebastian-server.key
 
 CSR
+openssl req -new -key sebastian-server.key -out sebastian-server.req
 
+
+SIGNING 
+cd ~/easy-rsa
+./easyrsa import-req /tmp/sebastian-server.req sebastian-server
+
+./easyrsa sign-req server sebastian-server
+
+scp pki/issued/sebastian-server.crt sebastian@your_server_ip:/tmp
+scp pki/ca.crt sebastian@your_server_ip:/tmp
 
 Link I used 
 
