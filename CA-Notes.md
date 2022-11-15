@@ -12,6 +12,14 @@ Third Part
 Fourth Part 
 
 ![image](https://user-images.githubusercontent.com/63372239/201830830-db277cfa-cf73-42b4-8b3d-ebcd549969ad.png)
+
+FIREWALL RICH RULES 
+
+sudo firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=172.16.200.12/28 source-port port =22 protocol=tcp accept' 
+
+Next 
+
+sudo firewall-cmd --reload to reload the firewall. 
  
 Creating the key! 
 
