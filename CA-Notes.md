@@ -23,11 +23,11 @@ sudo firewall-cmd --reload to reload the firewall.
  
 Creating the key! 
 
-openssl genrsa -des3 -out myhostname.key 4096
+openssl genrsa -des3 -out sebastian.key 4096
 
 Create Certificate Signing Request!
 
-openssl req -new -key myhostname.key -out myhostname.csr
+openssl req -new -key sebastian.key -out sebastian.csr
 
 Fields Required!
 
@@ -41,14 +41,14 @@ Fields Required!
 
 Creating a password-less key!
 
-cp myhostname.key myhostname.key.pw
+cp sebastian.key sebastian.key.pw
 
-openssl rsa -in myhostname.key.pw -out myhostname.key
+openssl rsa -in sebastian.key.pw -out sebastian.key
 
 
 Signing Key!
 
-openssl x509 -req -in myhostname.csr -signkey myhostname.key -out myhostname.crt
+openssl x509 -req -in sebastian.csr -signkey sebastian.key -out sebastian.crt
 
 Creating a directory to store the keys!
 
@@ -56,9 +56,9 @@ sudo mkdir /etc/nginx/ssl
 
 moving keys to the directory
 
-sudo cp myhostname.crt /etc/nginx/ssl
+sudo cp sebastian.crt /etc/nginx/ssl
 
-sudo cp myhostname.key /etc/nginx/ssl
+sudo cp sebastian.key /etc/nginx/ssl
 
 Configuring Nginx for TLS!
 
@@ -72,8 +72,8 @@ sudo vim /etc/nginx/sites-available/default
             index index.html index.htm;
 
             ssl on;
-            ssl_certificate /etc/nginx/ssl/myhostname.crt;
-            ssl_certificate_key /etc/nginx/ssl/myhostname.key;
+            ssl_certificate /etc/nginx/ssl/sebastian.crt;
+            ssl_certificate_key /etc/nginx/ssl/sebastian.key;
 
             ssl_session_timeout 5m;
 
